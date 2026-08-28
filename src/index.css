@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-sand-light text-ink font-body antialiased;
+}
+
+::selection {
+  @apply bg-red-brand text-sand-light;
+}
+
+/* Visible keyboard focus, kept brand-consistent */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #8a1c1c;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
